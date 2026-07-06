@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      .function {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-family:
+          "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+        font-weight: 300;
+        font-size: 25px;
+        background: linear-gradient(135deg, orange, rgb(255, 175, 27));
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+      }
+      .function:hover {
+        transform: translateY(-5px);
+        transition: all 0.2s ease-in-out;
+      }
+      .num {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-family:
+          "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+        font-weight: 300;
+        border: none;
+        font-size: 25px;
+        background: linear-gradient(
+          135deg,
+          rgb(111, 111, 168),
+          rgb(187, 187, 240)
+        );
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+      }
+      .num:hover {
+        transform: translateY(-5px);
+        transition: all 0.2s ease-in-out;
+      }
+      .display-box {
+        width: 100%;
+        height: 100px;
+        border-radius: 20px;
+        box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.3);
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        box-sizing: border-box;
+        padding-right: 20px;
+        background-color: rgb(245, 245, 245);
+        border: none;
+        font-size: 50px;
+        color: grey;
+        font-weight: 300;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      table {
+        border-radius: 20px;
+        box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.3);
+        background-color: rgb(230, 230, 230);
+      }
+    </style>
+  </head>
+  <body>
+    <table cellspacing="30px">
+      <tr>
+        <td colspan="4">
+          <div id="display" class="display-box">0</div>
+        </td>
+      </tr>
+      <tr>
+        <td><button class="function" onclick="removeAll()">AC</button></td>
+        <td><button class="function" onclick="displayNum(this)">%</button></td>
+        <td>
+          <button
+            class="function"
+            id="removeLastChar"
+            onclick="removeLastChar()"
+          >
+            <-
+          </button>
+        </td>
+        <td><button class="function" onclick="displayNum(this)">/</button></td>
+      </tr>
+      <tr>
+        <td><button class="num" onclick="displayNum(this)">7</button></td>
+        <td><button class="num" onclick="displayNum(this)">8</button></td>
+        <td><button class="num" onclick="displayNum(this)">9</button></td>
+        <td><button class="function" onclick="displayNum(this)">*</button></td>
+      </tr>
+      <tr>
+        <td><button class="num" onclick="displayNum(this)">4</button></td>
+        <td><button class="num" onclick="displayNum(this)">5</button></td>
+        <td><button class="num" onclick="displayNum(this)">6</button></td>
+        <td><button class="function" onclick="displayNum(this)">-</button></td>
+      </tr>
+      <tr>
+        <td><button class="num" onclick="displayNum(this)">1</button></td>
+        <td><button class="num" onclick="displayNum(this)">2</button></td>
+        <td><button class="num" onclick="displayNum(this)">3</button></td>
+        <td><button class="function" onclick="displayNum(this)">+</button></td>
+      </tr>
+      <tr>
+        <td><button class="num" onclick="displayNum(this)">00</button></td>
+        <td><button class="num" onclick="displayNum(this)">0</button></td>
+        <td><button class="num" onclick="displayNum(this)">.</button></td>
+        <td>
+          <button class="function" onclick="evaluateExpression()">=</button>
+        </td>
+      </tr>
+    </table>
+    <script>
+      let expression = "";
+      function displayNum(button) {
+        expression = expression + button.innerText;
+        document.getElementById("display").innerText = expression;
+      }
+      function removeLastChar() {
+        expression = expression.slice(0, -1);
+        if (expression.length == 0) {
+          document.getElementById("display").innerText = 0;
+        } else {
+          document.getElementById("display").innerText = expression;
+        }
+      }
+      function removeAll() {
+        expression = "";
+        document.getElementById("display").innerText = "0";
+      }
+      function evaluateExpression() {
+        let ans = eval(expression);
+        document.getElementById("display").innerText = ans;
+      }
+    </script>
+  </body>
+</html>
